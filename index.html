@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REO Yayınları | Tam İsabet Serisi – Ortaokul Yazılıya Hazırlık Kitapları</title>
+<meta name="description" content="REO Yayınları: 5, 6, 7 ve 8. sınıf Matematik ve Fen Bilimleri yazılıya hazırlık fasikülleri. MEB senaryolarına göre yazılı örnekleri, açık uçlu sorular ve YouTube video çözümler.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="REO Yayınları – Tam İsabet Serisi">
+<meta property="og:description" content="Ortaokul Matematik ve Fen Bilimleri yazılıya hazırlık fasikülleri.">
+<meta property="og:image" content="https://reoyayinlari.com/img/kapak/mat-5.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--koyu:#1c1b1f;--bordo:#8e2232;--bordo2:#5e1a2c;--altin:#f4c542;--yesil:#2e6a46;--zemin:#f7f4f1;--metin:#2a2830;--gri:#6b6773;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--metin);background:var(--zemin);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.kap{width:min(1160px,92%);margin-inline:auto}
+.logo{display:inline-flex;align-items:center;color:#fff}
+.logo svg{height:30px;width:auto}
+
+/* Üst menü */
+header{position:sticky;top:0;z-index:50;background:var(--koyu);color:#fff}
+header .kap{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav{display:flex;gap:28px;align-items:center;font-weight:500;font-size:.95rem}
+nav a:not(.btn){opacity:.85}nav a:not(.btn):hover{opacity:1}
+.menu-ac{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--altin);color:var(--koyu);font-weight:700;padding:11px 22px;border-radius:999px;transition:.2s;border:0;cursor:pointer;font-family:inherit;font-size:.95rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn.cizgi{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+
+/* Giriş */
+.hero{background:radial-gradient(circle at 75% 40%,#a8303f 0,var(--bordo) 30%,var(--bordo2) 70%,#3a1222 100%);color:#fff;overflow:hidden}
+.hero .kap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:70px 0 80px}
+.seri{font-family:Kalam,cursive;color:var(--altin);font-size:1.6rem}
+.hero h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.15;font-weight:800;margin:8px 0 18px}
+.hero p{opacity:.9;max-width:520px;margin-bottom:28px}
+.hero .dugmeler{display:flex;gap:14px;flex-wrap:wrap}
+.yigin{position:relative;height:440px}
+.yigin img{position:absolute;width:250px;border-radius:8px;box-shadow:0 25px 50px rgba(0,0,0,.45)}
+.yigin img:nth-child(1){left:2%;top:50px;transform:rotate(-9deg)}
+.yigin img:nth-child(2){left:30%;top:0;z-index:2}
+.yigin img:nth-child(3){left:58%;top:50px;transform:rotate(9deg)}
+
+/* Özellikler */
+.ozellik{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-40px;position:relative;z-index:3}
+.oz{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 10px 30px rgba(40,20,30,.08)}
+.oz b{display:block;font-size:1.6rem;color:var(--bordo);font-weight:800}
+.oz span{color:var(--gri);font-size:.92rem}
+
+/* Kitaplar */
+section{padding:80px 0}
+.baslik{text-align:center;margin-bottom:34px}
+.baslik h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800}
+.baslik p{color:var(--gri)}
+.filtre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
+.filtre button{font-family:inherit;border:1.5px solid #ddd6d0;background:#fff;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--metin)}
+.filtre button.aktif{background:var(--koyu);color:#fff;border-color:var(--koyu)}
+.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;margin-top:26px}
+.kitap{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 6px 22px rgba(40,20,30,.07);display:flex;flex-direction:column;transition:.25s}
+.kitap:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(40,20,30,.14)}
+.kitap .resim{background:#efeae6;padding:22px 26px 0;cursor:zoom-in}
+.kitap .resim img{border-radius:6px 6px 0 0;box-shadow:0 10px 24px rgba(0,0,0,.25);aspect-ratio:500/701;object-fit:cover}
+.kitap .bilgi{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.etiket{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff;width:max-content}
+.etiket.Matematik{background:var(--bordo)}.etiket.Fen{background:var(--yesil)}
+.kitap h3{font-size:1.05rem;line-height:1.35}
+.kitap small{color:var(--gri)}
+.kitap .btn{margin-top:auto;justify-content:center;background:var(--koyu);color:#fff}
+.kitap .btn:hover{background:var(--bordo)}
+
+/* Hakkımızda */
+.hakkinda{background:#fff}
+.hakkinda .kap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.hakkinda h2{font-size:2rem;font-weight:800;margin-bottom:14px}
+.hakkinda p{color:var(--gri);margin-bottom:12px}
+.liste{display:grid;gap:14px}
+.liste div{display:flex;gap:14px;align-items:flex-start;background:var(--zemin);padding:16px 18px;border-radius:var(--r)}
+.liste i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--altin);display:grid;place-items:center;font-style:normal;font-weight:800}
+
+/* Sipariş bandı */
+.bant{background:var(--koyu);color:#fff;text-align:center;padding:60px 0}
+.bant h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:10px}
+.bant p{opacity:.8;margin-bottom:24px}
+
+footer{background:#121115;color:#bdb8c2;padding:44px 0 26px;font-size:.92rem}
+footer .kap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin-bottom:10px}
+footer a:hover{color:#fff}
+footer ul{list-style:none;display:grid;gap:6px}
+.alt{text-align:center;border-top:1px solid #2a2830;margin-top:30px;padding-top:20px;font-size:.82rem}
+
+/* Kapak büyütme */
+.modal{position:fixed;inset:0;background:rgba(10,8,12,.85);display:none;place-items:center;z-index:100;padding:20px}
+.modal.acik{display:grid}
+.modal img{max-height:88vh;width:auto;border-radius:8px}
+.modal button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
+
+@media (max-width:900px){
+  .hero .kap,.hakkinda .kap{grid-template-columns:1fr}
+  .yigin{height:330px}.yigin img{width:180px}
+  .ozellik{grid-template-columns:repeat(2,1fr)}
+  footer .kap{grid-template-columns:1fr}
+  nav{position:absolute;top:68px;left:0;right:0;background:var(--koyu);flex-direction:column;padding:20px;gap:18px;display:none}
+  nav.acik{display:flex}
+  .menu-ac{display:block}
+}
+@media (max-width:480px){.izgara{grid-template-columns:1fr 1fr;gap:14px}.kitap .resim{padding:12px 12px 0}.kitap .bilgi{padding:12px}.kitap h3{font-size:.9rem}.kitap .btn{padding:9px 10px;font-size:.82rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kap">
+    <a href="#" class="logo" aria-label="REO Yayınları ana sayfa">
+      <svg viewBox="0 0 114 44" aria-hidden="true"><text x="0" y="38" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="42" fill="currentColor">RE</text><g transform="translate(93 23)" fill="none" stroke="currentColor"><circle r="18" stroke-width="5"/><circle r="10" stroke-width="4"/><circle r="3.5" fill="currentColor" stroke="none"/></g></svg>
+    </a>
+    <button class="menu-ac" aria-label="Menü" onclick="document.querySelector('nav').classList.toggle('acik')">☰</button>
+    <nav onclick="if(event.target.tagName==='A')this.classList.remove('acik')">
+      <a href="#yayinlar">Yayınlarımız</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+      <a class="btn siparis" href="#" target="_blank" rel="noopener">Sipariş Ver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:0">
+  <div class="kap">
+    <div>
+      <div class="seri">Tam İsabet Serisi</div>
+      <h1>Yazılıda hedef<br>100 tam puan!</h1>
+      <p>5, 6, 7 ve 8. sınıf Matematik ve Fen Bilimleri yazılıya hazırlık fasikülleri. MEB senaryolarına göre hazırlanmış yazılı örnekleri, açık uçlu sorular ve YouTube'da video konu anlatımı ile çözümler.</p>
+      <div class="dugmeler">
+        <a class="btn siparis" href="#" target="_blank" rel="noopener">Hemen Sipariş Ver →</a>
+        <a class="btn cizgi" href="#yayinlar">Kitapları İncele</a>
+      </div>
+    </div>
+    <div class="yigin">
+      <img src="img/kapak/fen-6.jpg" alt="6. Sınıf Fen Bilimleri">
+      <img src="img/kapak/mat-5.jpg" alt="5. Sınıf Matematik">
+      <img src="img/kapak/mat-8.jpg" alt="8. Sınıf Matematik">
+    </div>
+  </div>
+</section>
+
+<div class="kap ozellik">
+  <div class="oz"><b>MEB</b><span>Senaryolarına uygun içerik</span></div>
+  <div class="oz"><b>10+</b><span>Yazılı örneği her kitapta</span></div>
+  <div class="oz"><b>108</b><span>Açık uçlu soru</span></div>
+  <div class="oz"><b>▶ Video</b><span>YouTube'da konu anlatımı ve çözüm</span></div>
+</div>
+
+<section id="yayinlar">
+  <div class="kap">
+    <div class="baslik">
+      <h2>Yayınlarımız</h2>
+      <p>Ders ve sınıfa göre filtreleyin, siparişinizi kitapsec.com üzerinden verin.</p>
+    </div>
+    <div class="filtre" id="dersFiltre"></div>
+    <div class="filtre" id="sinifFiltre"></div>
+    <div class="izgara" id="izgara"></div>
+  </div>
+</section>
+
+<section class="hakkinda" id="hakkimizda">
+  <div class="kap">
+    <div>
+      <div class="seri" style="color:var(--bordo)">REO Yayınları</div>
+      <h2>Hedefi tam isabetle vurmak için</h2>
+      <p>REO Yayınları, ortaokul öğrencilerinin yazılı sınavlara kendinden emin girmesi için hazırlanmış kaynaklar üretir. Tam İsabet Serisi, Milli Eğitim Bakanlığı'nın ortak yazılı senaryolarına göre kurgulanmıştır.</p>
+      <p>Her kitapta yazılı örnekleri ve açık uçlu sorular yer alır; soruların video çözümleri YouTube kanalımızda ücretsiz olarak yayınlanır.</p>
+    </div>
+    <div class="liste">
+      <div><i>1</i><span><b>MEB senaryolarına uygun</b><br>Ortak yazılı formatında örnek sınavlar</span></div>
+      <div><i>2</i><span><b>Açık uçlu sorular</b><br>Yazılıda karşılaşacağınız soru tipleriyle pratik</span></div>
+      <div><i>3</i><span><b>Video destek</b><br>YouTube'da konu anlatımı ve soru çözümleri</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="bant">
+  <div class="kap">
+    <h2>Kitaplarımız kitapsec.com'da</h2>
+    <p>Tüm REO Yayınları kitaplarını güvenle kitapsec.com üzerinden sipariş edebilirsiniz.</p>
+    <a class="btn siparis" href="#" target="_blank" rel="noopener">kitapsec.com'da Sipariş Ver →</a>
+  </div>
+</div>
+
+<footer id="iletisim">
+  <div class="kap">
+    <div>
+      <span class="logo"><svg viewBox="0 0 114 44" style="height:28px" aria-hidden="true"><text x="0" y="38" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="42" fill="currentColor">RE</text><g transform="translate(93 23)" fill="none" stroke="currentColor"><circle r="18" stroke-width="5"/><circle r="10" stroke-width="4"/><circle r="3.5" fill="currentColor" stroke="none"/></g></svg></span>
+      <p style="margin-top:12px;max-width:380px">Ortaokul yazılıya hazırlık kitapları. Tam İsabet Serisi ile hedef 100 tam puan.</p>
+    </div>
+    <div>
+      <h4>Bizi Takip Edin</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/reoyayinlari/" target="_blank" rel="noopener">Instagram · @reoyayinlari</a></li>
+        <li><a href="https://www.youtube.com/@reoyayinlari" target="_blank" rel="noopener">YouTube · @reoyayinlari</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sipariş</h4>
+      <ul>
+        <li><a class="siparis" href="#" target="_blank" rel="noopener">kitapsec.com mağazamız</a></li>
+        <li><a href="#yayinlar">Tüm yayınlar</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="alt">© <span id="yil"></span> REO Yayınları. Tüm hakları saklıdır.</div>
+</footer>
+
+<div class="modal" id="modal" onclick="this.classList.remove('acik')"><button aria-label="Kapat">×</button><img id="modalImg" alt=""></div>
+
+<script src="kitaplar.js"></script>
+<script>
+const link = window.SIPARIS_LINKI;
+document.querySelectorAll('.siparis').forEach(a => a.href = link);
+document.getElementById('yil').textContent = new Date().getFullYear();
+
+const kitaplar = window.KITAPLAR;
+let ders = 'Tümü', sinif = 'Tümü';
+const dersler = ['Tümü', ...new Set(kitaplar.map(k => k.ders))];
+const siniflar = ['Tümü', ...[...new Set(kitaplar.map(k => k.sinif))].sort()];
+
+function filtreCiz(id, liste, secili, fn, ek = '') {
+  document.getElementById(id).innerHTML = liste.map(x =>
+    `<button class="${x === secili ? 'aktif' : ''}" data-v="${x}">${x}${x !== 'Tümü' ? ek : ''}</button>`).join('');
+  document.querySelectorAll('#' + id + ' button').forEach(b => b.onclick = () => fn(b.dataset.v));
+}
+function ciz() {
+  filtreCiz('dersFiltre', dersler, ders, v => { ders = v; ciz(); });
+  filtreCiz('sinifFiltre', siniflar.map(String), String(sinif), v => { sinif = v; ciz(); }, '. Sınıf');
+  const s = kitaplar.filter(k => (ders === 'Tümü' || k.ders === ders) && (sinif === 'Tümü' || String(k.sinif) === sinif));
+  document.getElementById('izgara').innerHTML = s.map(k => `
+    <article class="kitap">
+      <div class="resim" data-img="${k.kapak}"><img src="${k.kapak}" alt="${k.sinif}. Sınıf ${k.ders} ${k.donem} ${k.sinav}" loading="lazy"></div>
+      <div class="bilgi">
+        <span class="etiket ${k.ders.split(' ')[0]}">${k.ders}</span>
+        <h3>${k.sinif}. Sınıf ${k.ders}<br>${k.donem} ${k.sinav}</h3>
+        <small>${k.seri} · ${k.yazili} yazılı örneği · ${k.soru} açık uçlu soru</small>
+        <a class="btn" href="${link}" target="_blank" rel="noopener">Sipariş Ver</a>
+      </div>
+    </article>`).join('') || '<p style="text-align:center;grid-column:1/-1;color:var(--gri)">Bu filtreye uygun kitap bulunamadı.</p>';
+  document.querySelectorAll('.resim').forEach(r => r.onclick = () => {
+    document.getElementById('modalImg').src = r.dataset.img;
+    document.getElementById('modal').classList.add('acik');
+  });
+}
+ciz();
+</script>
+</body>
+</html>
