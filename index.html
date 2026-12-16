@@ -12,105 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
-<style>
-:root{--koyu:#1c1b1f;--bordo:#8e2232;--bordo2:#5e1a2c;--altin:#f4c542;--yesil:#2e6a46;--zemin:#f7f4f1;--metin:#2a2830;--gri:#6b6773;--r:14px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Poppins,system-ui,sans-serif;color:var(--metin);background:var(--zemin);line-height:1.6}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.kap{width:min(1160px,92%);margin-inline:auto}
-.logo{display:inline-flex;align-items:center;color:#fff}
-.logo svg{height:30px;width:auto}
-
-/* Üst menü */
-header{position:sticky;top:0;z-index:50;background:var(--koyu);color:#fff}
-header .kap{display:flex;align-items:center;justify-content:space-between;height:68px}
-nav{display:flex;gap:28px;align-items:center;font-weight:500;font-size:.95rem}
-nav a:not(.btn){opacity:.85}nav a:not(.btn):hover{opacity:1}
-.menu-ac{display:none;background:none;border:0;color:#fff;font-size:1.7rem;cursor:pointer}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--altin);color:var(--koyu);font-weight:700;padding:11px 22px;border-radius:999px;transition:.2s;border:0;cursor:pointer;font-family:inherit;font-size:.95rem}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.btn.cizgi{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-
-/* Giriş */
-.hero{background:radial-gradient(circle at 75% 40%,#a8303f 0,var(--bordo) 30%,var(--bordo2) 70%,#3a1222 100%);color:#fff;overflow:hidden}
-.hero .kap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:70px 0 80px}
-.seri{font-family:Kalam,cursive;color:var(--altin);font-size:1.6rem}
-.hero h1{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.15;font-weight:800;margin:8px 0 18px}
-.hero p{opacity:.9;max-width:520px;margin-bottom:28px}
-.hero .dugmeler{display:flex;gap:14px;flex-wrap:wrap}
-.yigin{position:relative;height:440px}
-.yigin img{position:absolute;width:250px;border-radius:8px;box-shadow:0 25px 50px rgba(0,0,0,.45)}
-.yigin img:nth-child(1){left:2%;top:50px;transform:rotate(-9deg)}
-.yigin img:nth-child(2){left:30%;top:0;z-index:2}
-.yigin img:nth-child(3){left:58%;top:50px;transform:rotate(9deg)}
-
-/* Özellikler */
-.ozellik{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-40px;position:relative;z-index:3}
-.oz{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 10px 30px rgba(40,20,30,.08)}
-.oz b{display:block;font-size:1.6rem;color:var(--bordo);font-weight:800}
-.oz span{color:var(--gri);font-size:.92rem}
-
-/* Kitaplar */
-section{padding:80px 0}
-.baslik{text-align:center;margin-bottom:34px}
-.baslik h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800}
-.baslik p{color:var(--gri)}
-.filtre{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:12px}
-.filtre button{font-family:inherit;border:1.5px solid #ddd6d0;background:#fff;padding:8px 18px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--metin)}
-.filtre button.aktif{background:var(--koyu);color:#fff;border-color:var(--koyu)}
-.izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;margin-top:26px}
-.kitap{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 6px 22px rgba(40,20,30,.07);display:flex;flex-direction:column;transition:.25s}
-.kitap:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(40,20,30,.14)}
-.kitap .resim{background:#efeae6;padding:22px 26px 0;cursor:zoom-in}
-.kitap .resim img{border-radius:6px 6px 0 0;box-shadow:0 10px 24px rgba(0,0,0,.25);aspect-ratio:500/701;object-fit:cover}
-.kitap .bilgi{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.etiket{display:inline-block;font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff;width:max-content}
-.etiket.Matematik{background:var(--bordo)}.etiket.Fen{background:var(--yesil)}
-.kitap h3{font-size:1.05rem;line-height:1.35}
-.kitap small{color:var(--gri)}
-.kitap .btn{margin-top:auto;justify-content:center;background:var(--koyu);color:#fff}
-.kitap .btn:hover{background:var(--bordo)}
-
-/* Hakkımızda */
-.hakkinda{background:#fff}
-.hakkinda .kap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.hakkinda h2{font-size:2rem;font-weight:800;margin-bottom:14px}
-.hakkinda p{color:var(--gri);margin-bottom:12px}
-.liste{display:grid;gap:14px}
-.liste div{display:flex;gap:14px;align-items:flex-start;background:var(--zemin);padding:16px 18px;border-radius:var(--r)}
-.liste i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--altin);display:grid;place-items:center;font-style:normal;font-weight:800}
-
-/* Sipariş bandı */
-.bant{background:var(--koyu);color:#fff;text-align:center;padding:60px 0}
-.bant h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:10px}
-.bant p{opacity:.8;margin-bottom:24px}
-
-footer{background:#121115;color:#bdb8c2;padding:44px 0 26px;font-size:.92rem}
-footer .kap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
-footer h4{color:#fff;margin-bottom:10px}
-footer a:hover{color:#fff}
-footer ul{list-style:none;display:grid;gap:6px}
-.alt{text-align:center;border-top:1px solid #2a2830;margin-top:30px;padding-top:20px;font-size:.82rem}
-
-/* Kapak büyütme */
-.modal{position:fixed;inset:0;background:rgba(10,8,12,.85);display:none;place-items:center;z-index:100;padding:20px}
-.modal.acik{display:grid}
-.modal img{max-height:88vh;width:auto;border-radius:8px}
-.modal button{position:absolute;top:18px;right:22px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer}
-
-@media (max-width:900px){
-  .hero .kap,.hakkinda .kap{grid-template-columns:1fr}
-  .yigin{height:330px}.yigin img{width:180px}
-  .ozellik{grid-template-columns:repeat(2,1fr)}
-  footer .kap{grid-template-columns:1fr}
-  nav{position:absolute;top:68px;left:0;right:0;background:var(--koyu);flex-direction:column;padding:20px;gap:18px;display:none}
-  nav.acik{display:flex}
-  .menu-ac{display:block}
-}
-@media (max-width:480px){.izgara{grid-template-columns:1fr 1fr;gap:14px}.kitap .resim{padding:12px 12px 0}.kitap .bilgi{padding:12px}.kitap h3{font-size:.9rem}.kitap .btn{padding:9px 10px;font-size:.82rem}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -122,7 +24,8 @@ footer ul{list-style:none;display:grid;gap:6px}
     <button class="menu-ac" aria-label="Menü" onclick="document.querySelector('nav').classList.toggle('acik')">☰</button>
     <nav onclick="if(event.target.tagName==='A')this.classList.remove('acik')">
       <a href="#yayinlar">Yayınlarımız</a>
-      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="bayilik.html">Bayilik</a>
+      <a href="kurumsal.html">Kurumsal</a>
       <a href="#iletisim">İletişim</a>
       <a class="btn siparis" href="#" target="_blank" rel="noopener">Sipariş Ver</a>
     </nav>
@@ -198,22 +101,27 @@ footer ul{list-style:none;display:grid;gap:6px}
       <p style="margin-top:12px;max-width:380px">Ortaokul yazılıya hazırlık kitapları. Tam İsabet Serisi ile hedef 100 tam puan.</p>
     </div>
     <div>
-      <h4>Bizi Takip Edin</h4>
+      <h4>Kurumsal</h4>
       <ul>
-        <li><a href="https://www.instagram.com/reoyayinlari/" target="_blank" rel="noopener">Instagram · @reoyayinlari</a></li>
-        <li><a href="https://www.youtube.com/@reoyayinlari" target="_blank" rel="noopener">YouTube · @reoyayinlari</a></li>
+        <li><a href="bayilik.html">Bayilik Başvurusu</a></li>
+        <li><a href="kurumsal.html">Kurumsal Talepler (B2B)</a></li>
+        <li><a href="https://www.instagram.com/reoyayinlari/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@reoyayinlari" target="_blank" rel="noopener">YouTube</a></li>
       </ul>
     </div>
     <div>
-      <h4>Sipariş</h4>
+      <h4>Yasal</h4>
       <ul>
-        <li><a class="siparis" href="#" target="_blank" rel="noopener">kitapsec.com mağazamız</a></li>
-        <li><a href="#yayinlar">Tüm yayınlar</a></li>
+        <li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li>
+        <li><a href="ticari-ileti.html">Ticari Elektronik İleti Onayı</a></li>
+        <li><a href="yasal-bilgiler.html">Künye ve Yasal Bilgiler</a></li>
+        <li><a href="kvkk.html#basvuru">KVKK Başvurusu</a></li>
       </ul>
     </div>
   </div>
   <div class="alt">© <span id="yil"></span> REO Yayınları. Tüm hakları saklıdır.</div>
 </footer>
+
+
 
 <div class="modal" id="modal" onclick="this.classList.remove('acik')"><button aria-label="Kapat">×</button><img id="modalImg" alt=""></div>
 

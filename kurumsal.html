@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurumsal Talepler (B2B) | REO Yayınları</title>
+<meta name="description" content="REO Yayınları kurumsal satış, öğretmen inceleme numunesi ve kurum kütüphanesi talepleri.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Kalam:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="kap">
+    <a href="index.html" class="logo" aria-label="REO Yayınları ana sayfa"><svg viewBox="0 0 114 44" aria-hidden="true"><text x="0" y="38" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="42" textLength="72" lengthAdjust="spacingAndGlyphs" fill="currentColor">RE</text><g transform="translate(94 23)" fill="none" stroke="currentColor"><circle r="18" stroke-width="5"/><circle r="10" stroke-width="4"/><circle r="3.5" fill="currentColor" stroke="none"/></g></svg></a>
+    <button class="menu-ac" aria-label="Menü" onclick="document.querySelector('nav').classList.toggle('acik')">☰</button>
+    <nav>
+      <a href="index.html#yayinlar">Yayınlarımız</a>
+      <a href="bayilik.html">Bayilik</a>
+      <a href="kurumsal.html">Kurumsal</a>
+      <a href="index.html#iletisim">İletişim</a>
+      <a class="btn" href="https://www.kitapsec.com/Yayinevleri/REO-Yayinlari/" target="_blank" rel="noopener">Sipariş Ver</a>
+    </nav>
+  </div>
+</header>
+
+<section class="sayfa-bas">
+  <div class="kap">
+    <div class="seri">REO Yayınları</div>
+    <h1>Kurumsal Talepler</h1>
+    <p>Özel öğretim kursları, kurum kütüphaneleri, toplu alım yapan işletmeler ve kitaplarımızı incelemek isteyen öğretmenler için talep formu.</p>
+  </div>
+</section>
+<main class="icerik">
+  <div class="kap iki-kolon">
+    <div class="kart">
+      <div class="uyari"><b>Bilgilendirme:</b> Millî Eğitim Bakanlığı mevzuatı gereği okullarda öğrencilere yardımcı kaynak aldırılması ve okul içinde ticari tanıtım yapılması mümkün değildir. Bu nedenle okul adına öğrencilere yönelik toplu satış taleplerini karşılamıyoruz. Öğretmen numuneleri yalnızca kişisel inceleme amaçlıdır.</div>
+      <form id="basvuruFormu" novalidate>
+      <fieldset><legend><i>1</i>Talep türü</legend>
+        <div class="alan"><div data-en-az-bir><div class="secenekler"><label><input type="radio" name="talep_turu" value="Toplu / kurumsal satın alma"> Toplu / kurumsal satın alma</label><label><input type="radio" name="talep_turu" value="Özel öğretim kursu"> Özel öğretim kursu</label><label><input type="radio" name="talep_turu" value="Kurum kütüphanesi"> Kurum kütüphanesi</label><label><input type="radio" name="talep_turu" value="Öğretmen inceleme numunesi"> Öğretmen inceleme numunesi</label><label><input type="radio" name="talep_turu" value="İş birliği / diğer"> İş birliği / diğer</label></div></div>
+        <span class="hata-msj grup-hata">Talep türünü seçin.</span></div>
+      </fieldset>
+      <fieldset><legend><i>2</i>Kurum bilgileri</legend>
+        <div class="satir">
+          <div class="alan genis"><label for="kurum_adi">Kurum / işletme adı <span class="z">*</span></label><input id="kurum_adi" name="kurum_adi" type="text" required><small>Öğretmen numunesi için görev yaptığınız kurum</small><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="kurum_turu">Kurum türü <span class="z">*</span></label><select id="kurum_turu" name="kurum_turu" required><option value="">Seçiniz</option><option>Özel öğretim kursu</option><option>Etüt / eğitim merkezi</option><option>Kütüphane</option><option>Vakıf / dernek</option><option>Şirket</option><option>Kamu kurumu</option><option>Diğer</option></select><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="vergi_no">Vergi kimlik no</label><input id="vergi_no" name="vergi_no" type="text" inputmode="numeric" maxlength="11"><small>Faturalı alım için</small><span class="hata-msj">Geçerli bir vergi kimlik numarası girin.</span></div>
+          <div class="alan"><label for="il">İl <span class="z">*</span></label><select id="il" name="il" required><option value="">Seçiniz</option><option>Adana</option><option>Adıyaman</option><option>Afyonkarahisar</option><option>Ağrı</option><option>Aksaray</option><option>Amasya</option><option>Ankara</option><option>Antalya</option><option>Ardahan</option><option>Artvin</option><option>Aydın</option><option>Balıkesir</option><option>Bartın</option><option>Batman</option><option>Bayburt</option><option>Bilecik</option><option>Bingöl</option><option>Bitlis</option><option>Bolu</option><option>Burdur</option><option>Bursa</option><option>Çanakkale</option><option>Çankırı</option><option>Çorum</option><option>Denizli</option><option>Diyarbakır</option><option>Düzce</option><option>Edirne</option><option>Elazığ</option><option>Erzincan</option><option>Erzurum</option><option>Eskişehir</option><option>Gaziantep</option><option>Giresun</option><option>Gümüşhane</option><option>Hakkâri</option><option>Hatay</option><option>Iğdır</option><option>Isparta</option><option>İstanbul</option><option>İzmir</option><option>Kahramanmaraş</option><option>Karabük</option><option>Karaman</option><option>Kars</option><option>Kastamonu</option><option>Kayseri</option><option>Kırıkkale</option><option>Kırklareli</option><option>Kırşehir</option><option>Kilis</option><option>Kocaeli</option><option>Konya</option><option>Kütahya</option><option>Malatya</option><option>Manisa</option><option>Mardin</option><option>Mersin</option><option>Muğla</option><option>Muş</option><option>Nevşehir</option><option>Niğde</option><option>Ordu</option><option>Osmaniye</option><option>Rize</option><option>Sakarya</option><option>Samsun</option><option>Siirt</option><option>Sinop</option><option>Sivas</option><option>Şanlıurfa</option><option>Şırnak</option><option>Tekirdağ</option><option>Tokat</option><option>Trabzon</option><option>Tunceli</option><option>Uşak</option><option>Van</option><option>Yalova</option><option>Yozgat</option><option>Zonguldak</option></select><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="ilce">İlçe <span class="z">*</span></label><input id="ilce" name="ilce" type="text" required><span class="hata-msj">Bu alan zorunludur.</span></div>
+        </div>
+      </fieldset>
+      <fieldset><legend><i>3</i>İletişim kişisi</legend>
+        <div class="satir">
+          <div class="alan"><label for="yetkili_ad">Ad soyad <span class="z">*</span></label><input id="yetkili_ad" name="yetkili_ad" type="text" required autocomplete="name"><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="yetkili_gorev">Görevi / branşı</label><input id="yetkili_gorev" name="yetkili_gorev" type="text"><small>Örn. Kurum müdürü, matematik öğretmeni</small><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="telefon">Telefon <span class="z">*</span></label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" placeholder="05xx xxx xx xx"><span class="hata-msj">Geçerli bir telefon numarası girin.</span></div>
+          <div class="alan"><label for="eposta">E-posta <span class="z">*</span></label><input id="eposta" name="eposta" type="email" required autocomplete="email"><span class="hata-msj">Geçerli bir e-posta adresi girin.</span></div>
+        </div>
+      </fieldset>
+      <fieldset><legend><i>4</i>Talep detayı</legend>
+        <div class="satir tek">
+          <div class="alan"><label>İlgilendiğiniz kitaplar</label><div class="secenekler"><label><input type="checkbox" name="kitaplar" value="5. Sınıf Matematik"> 5. Sınıf Matematik</label><label><input type="checkbox" name="kitaplar" value="6. Sınıf Matematik"> 6. Sınıf Matematik</label><label><input type="checkbox" name="kitaplar" value="7. Sınıf Matematik"> 7. Sınıf Matematik</label><label><input type="checkbox" name="kitaplar" value="8. Sınıf Matematik"> 8. Sınıf Matematik</label><label><input type="checkbox" name="kitaplar" value="5. Sınıf Fen"> 5. Sınıf Fen</label><label><input type="checkbox" name="kitaplar" value="6. Sınıf Fen"> 6. Sınıf Fen</label><label><input type="checkbox" name="kitaplar" value="7. Sınıf Fen"> 7. Sınıf Fen</label><label><input type="checkbox" name="kitaplar" value="8. Sınıf Fen"> 8. Sınıf Fen</label></div></div>
+        </div>
+        <div class="satir" style="margin-top:14px">
+          <div class="alan"><label for="adet">Tahmini adet (kitap başına)</label><input id="adet" name="adet" type="number" min="1" max="100000"><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="teslim_tarihi">İstenen teslim tarihi</label><input id="teslim_tarihi" name="teslim_tarihi" type="date"><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan genis"><label for="teslim_adresi">Teslimat adresi</label><textarea id="teslim_adresi" name="teslim_adresi" maxlength="1500"></textarea><small>Numune veya sevkiyat için</small><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan genis"><label for="mesaj">Mesajınız</label><textarea id="mesaj" name="mesaj" maxlength="1500"></textarea><span class="hata-msj">Bu alan zorunludur.</span></div>
+        </div>
+      </fieldset>
+      
+      <div class="onay">
+        <h4>Kişisel verilerin korunması</h4>
+        <label class="kutu"><input type="checkbox" name="aydinlatma_okundu" value="1" required>
+          <span><a href="kvkk.html#kurumsal" target="_blank">KVKK Aydınlatma Metni</a>'ni okudum; başvurum kapsamında kişisel verilerimin nasıl işleneceği konusunda bilgilendirildim. <span style="color:var(--bordo)">*</span></span></label>
+        <p class="not">Bu kutu yalnızca bilgilendirildiğinizi gösterir; bir rıza beyanı değildir. Başvurunuzu değerlendirmek için açık rızanıza ihtiyaç duymuyoruz.</p>
+        <h4>Ticari elektronik ileti (isteğe bağlı)</h4>
+        <label class="kutu"><input type="checkbox" name="ileti_onay" value="1" id="ileti_onay">
+          <span>REO Yayınları'nın yeni kitap, kampanya ve duyurularına ilişkin ticari elektronik iletileri aşağıda seçtiğim kanallardan almayı kabul ediyorum. <a href="ticari-ileti.html" target="_blank">Onay metni</a></span></label>
+        <div class="secenekler" id="ileti_kanallar" style="margin:-2px 0 12px 42px">
+          <label><input type="checkbox" name="ileti_kanal" value="E-posta"> E-posta</label>
+          <label><input type="checkbox" name="ileti_kanal" value="SMS"> SMS</label>
+          <label><input type="checkbox" name="ileti_kanal" value="Telefon araması"> Telefon araması</label>
+        </div>
+        <p class="not">Bu onay başvurunuzun değerlendirilmesinin şartı değildir. Onayınızı dilediğiniz zaman ücretsiz olarak geri alabilirsiniz.</p>
+      </div>
+      <div class="bal" aria-hidden="true"><label>Bu alanı boş bırakın <input name="web_adresi_2" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="tur" value="kurumsal">
+      <input type="hidden" name="aydinlatma_surum" value="v1.0 – 16.12.2026">
+      <input type="hidden" name="ileti_surum" value="v1.0 – 16.12.2026">
+      <div class="gonder"><button class="btn" type="submit">Başvuruyu Gönder</button><small style="color:var(--gri)"><span style="color:var(--bordo)">*</span> işaretli alanlar zorunludur.</small></div>
+      <div class="durum" id="durum" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <aside class="yan">
+      <div class="kart"><h3>Kurumlara özel</h3>
+        <ul><li>Adede göre kurumsal fiyat teklifi</li><li>Faturalı satış ve kurum adresine teslim</li><li>Yeni baskılardan önceden haberdar olma</li></ul></div>
+      <div class="kart"><h3>Bireysel sipariş</h3><p style="font-size:.88rem;color:var(--gri);margin-bottom:12px">Tek tek sipariş için kitaplarımız kitapsec.com'da.</p><a class="btn" style="background:var(--koyu);color:#fff" href="https://www.kitapsec.com/Yayinevleri/REO-Yayinlari/" target="_blank" rel="noopener">kitapsec.com</a></div>
+      <div class="kart"><h3>Bayi misiniz?</h3><p style="font-size:.88rem;color:var(--gri)">Kitabevi veya kırtasiyeyseniz <a href="bayilik.html">bayilik başvurusu</a> yapın.</p></div>
+    </aside>
+  </div>
+</main>
+
+<footer id="iletisim">
+  <div class="kap">
+    <div>
+      <span class="logo"><svg viewBox="0 0 114 44" style="height:28px" aria-hidden="true"><text x="0" y="38" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="42" textLength="72" lengthAdjust="spacingAndGlyphs" fill="currentColor">RE</text><g transform="translate(94 23)" fill="none" stroke="currentColor"><circle r="18" stroke-width="5"/><circle r="10" stroke-width="4"/><circle r="3.5" fill="currentColor" stroke="none"/></g></svg></span>
+      <p style="margin-top:12px;max-width:380px">Ortaokul yazılıya hazırlık kitapları. Tam İsabet Serisi ile hedef 100 tam puan.</p>
+    </div>
+    <div>
+      <h4>Kurumsal</h4>
+      <ul>
+        <li><a href="bayilik.html">Bayilik Başvurusu</a></li>
+        <li><a href="kurumsal.html">Kurumsal Talepler (B2B)</a></li>
+        <li><a href="https://www.instagram.com/reoyayinlari/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@reoyayinlari" target="_blank" rel="noopener">YouTube</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Yasal</h4>
+      <ul>
+        <li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li>
+        <li><a href="ticari-ileti.html">Ticari Elektronik İleti Onayı</a></li>
+        <li><a href="yasal-bilgiler.html">Künye ve Yasal Bilgiler</a></li>
+        <li><a href="kvkk.html#basvuru">KVKK Başvurusu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="alt">© <span id="yil"></span> REO Yayınları. Tüm hakları saklıdır.</div>
+</footer>
+<script>document.getElementById('yil').textContent=new Date().getFullYear();</script>
+
+<script>
+(function(){
+  const f=document.getElementById('basvuruFormu'), d=document.getElementById('durum'), t0=Date.now();
+  const io=document.getElementById('ileti_onay'), kn=document.getElementById('ileti_kanallar');
+  function kanal(){kn.style.opacity=io.checked?1:.45;kn.querySelectorAll('input').forEach(i=>{i.disabled=!io.checked;if(!io.checked)i.checked=false;});}
+  io.addEventListener('change',kanal);kanal();
+  const vkn=f.querySelector('[name=vergi_no]');
+  function vknGecerli(v){
+    if(!/^\d{10,11}$/.test(v))return false;
+    if(v.length===11){ // TCKN (şahıs işletmesi)
+      if(v[0]==='0')return false;const a=v.split('').map(Number);
+      const s1=((((a[0]+a[2]+a[4]+a[6]+a[8])*7-(a[1]+a[3]+a[5]+a[7]))%10)+10)%10;
+      const s2=(a.slice(0,10).reduce((x,y)=>x+y,0))%10;return s1===a[9]&&s2===a[10];}
+    const a=v.split('').map(Number);let t=0;
+    for(let i=0;i<9;i++){let x=(a[i]+9-i)%10;let y=(x*Math.pow(2,9-i))%9;if(x!==0&&y===0)y=9;t+=y;}
+    return (10-(t%10))%10===a[9];
+  }
+  function kontrol(){
+    let ok=true,ilk=null;
+    f.querySelectorAll('.alan').forEach(a=>{
+      const el=a.querySelector('input,select,textarea');if(!el)return;
+      let gecerli=el.checkValidity();
+      if(el.name==='vergi_no'&&el.value)gecerli=gecerli&&vknGecerli(el.value.trim());
+      if(el.name==='telefon'&&el.value)gecerli=gecerli&&el.value.replace(/\D/g,'').length>=10;
+      a.classList.toggle('hatali',!gecerli);if(!gecerli){ok=false;ilk=ilk||el;}
+    });
+    f.querySelectorAll('[data-en-az-bir]').forEach(g=>{
+      const sec=g.querySelectorAll('input:checked').length>0;const h=g.parentElement.querySelector('.grup-hata');
+      if(h)h.style.display=sec?'none':'block';if(!sec){ok=false;ilk=ilk||g;}
+    });
+    const ay=f.querySelector('[name=aydinlatma_okundu]');
+    if(!ay.checked){ok=false;ilk=ilk||ay;ay.closest('.kutu').style.outline='2px solid #b3261e';}else ay.closest('.kutu').style.outline='';
+    if(io.checked&&!kn.querySelector('input:checked')){ok=false;ilk=ilk||kn;kn.style.outline='2px solid #b3261e';kn.style.borderRadius='10px';}else kn.style.outline='';
+    if(ilk)ilk.scrollIntoView({behavior:'smooth',block:'center'});
+    return ok;
+  }
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();d.className='durum';
+    if(!kontrol()){d.className='durum hata';d.textContent='Lütfen kırmızı ile işaretlenen alanları kontrol edin.';return;}
+    const veri={};new FormData(f).forEach((v,k)=>{if(k in veri){veri[k]=[].concat(veri[k],v);}else veri[k]=v;});
+    veri._sure=Math.round((Date.now()-t0)/1000);
+    const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Gönderiliyor...';
+    try{
+      const r=await fetch('/api/basvuru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(veri)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){f.querySelectorAll('fieldset,.onay,.gonder').forEach(x=>x.style.display='none');
+        d.className='durum ok';d.innerHTML='<b>Başvurunuz alındı.</b> Başvuru numaranız: <b>'+j.no+'</b><br>Ekibimiz en kısa sürede sizinle iletişime geçecektir.';
+        d.scrollIntoView({behavior:'smooth',block:'center'});}
+      else throw new Error(j.hata||'Gönderim başarısız');
+    }catch(err){d.className='durum hata';d.textContent='Başvuru gönderilemedi: '+err.message+'. Lütfen daha sonra tekrar deneyin.';}
+    b.disabled=false;b.textContent='Başvuruyu Gönder';
+  });
+  f.addEventListener('input',e=>{const a=e.target.closest('.alan');if(a)a.classList.remove('hatali');});
+})();
+</script>
+</body>
+</html>

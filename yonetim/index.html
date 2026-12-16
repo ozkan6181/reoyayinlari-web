@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Başvuru Yönetimi | REO Yayınları</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<style>
+body{background:#f1eeeb}
+.ust{background:var(--koyu);color:#fff;padding:14px 0}
+.ust .kap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.giris{max-width:380px;margin:90px auto}
+.arac{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0 14px}
+.arac input,.arac select{font:inherit;padding:9px 12px;border:1.5px solid #ddd6d0;border-radius:10px;background:#fff}
+.arac .btn{padding:9px 16px}
+.ozet{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ozet span{background:#fff;border-radius:999px;padding:6px 14px;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tablo{background:#fff;border-radius:var(--r);overflow:auto;box-shadow:0 6px 22px rgba(40,20,30,.07)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:10px 12px;border-bottom:1px solid #eee6e0;text-align:left;white-space:nowrap}
+th{background:var(--zemin);position:sticky;top:0}
+tr.satir-k{cursor:pointer}tr.satir-k:hover{background:#fbf6f3}
+.rozet{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:600;background:#eee}
+.rozet.Yeni{background:#fde7c4}.rozet.Onaylandı{background:#d6efdd}.rozet.Reddedildi,.rozet.İptal{background:#f6d6d6}.rozet.İnceleniyor,.rozet.Görüşüldü{background:#dbe6f7}
+.detay{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;box-shadow:-10px 0 40px rgba(0,0,0,.2);transform:translateX(105%);transition:.25s;z-index:60;overflow:auto;padding:24px}
+.detay.acik{transform:none}
+.detay h2{font-size:1.2rem;margin-bottom:4px}
+.detay dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:.88rem;margin:16px 0}
+.detay dt{color:var(--gri)}.detay dd{word-break:break-word;white-space:pre-wrap}
+.detay textarea,.detay select{font:inherit;width:100%;padding:10px;border:1.5px solid #ddd6d0;border-radius:10px}
+.detay .dugmeler{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn.kirmizi{background:#b3261e;color:#fff}.btn.gri{background:#e8e3df;color:var(--metin)}
+</style>
+</head>
+<body>
+<div class="ust"><div class="kap"><span class="logo"><svg viewBox="0 0 114 44" style="height:26px" aria-hidden="true"><text x="0" y="38" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="42" textLength="72" lengthAdjust="spacingAndGlyphs" fill="currentColor">RE</text><g transform="translate(94 23)" fill="none" stroke="currentColor"><circle r="18" stroke-width="5"/><circle r="10" stroke-width="4"/><circle r="3.5" fill="currentColor" stroke="none"/></g></svg>&nbsp; Başvuru Yönetimi</span><button class="btn gri" id="cikis" style="display:none">Çıkış</button></div></div>
+
+<div class="kart giris" id="giris">
+  <h3 style="margin-bottom:12px">Yönetici girişi</h3>
+  <div class="alan"><label for="sifre">Şifre</label><input id="sifre" type="password" autocomplete="current-password"></div>
+  <button class="btn" style="margin-top:14px;background:var(--bordo);color:#fff" id="girBtn">Giriş</button>
+  <p id="girHata" style="color:#b3261e;margin-top:10px;font-size:.9rem"></p>
+</div>
+
+<main class="kap" id="panel" style="display:none;padding-bottom:60px">
+  <div class="arac">
+    <select id="fTur"><option value="">Tüm başvurular</option><option value="bayilik">Bayilik</option><option value="kurumsal">Kurumsal</option></select>
+    <select id="fDurum"><option value="">Tüm durumlar</option></select>
+    <input id="fAra" placeholder="Ara: firma, kişi, il, telefon...">
+    <button class="btn gri" id="yenile">Yenile</button>
+    <button class="btn" id="csv" style="background:var(--koyu);color:#fff">Excel'e aktar (CSV)</button>
+  </div>
+  <div class="ozet" id="ozet"></div>
+  <div class="tablo"><table><thead><tr><th>No</th><th>Tarih</th><th>Tür</th><th>Firma / Kurum</th><th>Yetkili</th><th>İl</th><th>Telefon</th><th>İleti onayı</th><th>Durum</th></tr></thead><tbody id="liste"></tbody></table></div>
+</main>
+
+<aside class="detay" id="detay"></aside>
+
+<script>
+const ETIKET={firma_unvani:'Ticaret unvanı',isletme_turu:'İşletme türü',faaliyet_yili:'Faaliyet süresi',vergi_dairesi:'Vergi dairesi',vergi_no:'Vergi kimlik no',mersis_no:'MERSİS no',web:'Web sitesi',yetkili_ad:'Yetkili',yetkili_gorev:'Görevi',telefon:'Telefon',eposta:'E-posta',il:'İl',ilce:'İlçe',adres:'Adres',bolge:'Hizmet bölgesi',satis_kanali:'Satış kanalı',ilgi:'İlgilendiği kitaplar',donem_adet:'Dönemlik adet',calisilan_yayinevleri:'Çalıştığı yayınevleri',nereden:'Bizi nereden duydu',mesaj:'Mesaj',talep_turu:'Talep türü',kurum_adi:'Kurum adı',kurum_turu:'Kurum türü',kitaplar:'Kitaplar',adet:'Adet',teslim_tarihi:'Teslim tarihi',teslim_adresi:'Teslim adresi'};
+let sifre=sessionStorage.getItem('ys')||'',kayitlar=[],durumlar=[];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tarih=t=>new Date(t).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'});
+const deger=v=>Array.isArray(v)?v.join(', '):v;
+
+async function api(yontem,govde){
+  const r=await fetch('/api/yonetim',{method:yontem,headers:{'X-Yonetim-Sifre':sifre,'Content-Type':'application/json'},body:govde?JSON.stringify(govde):undefined});
+  const j=await r.json().catch(()=>({ok:false,hata:'Sunucu yanıtı okunamadı'}));
+  if(r.status===401){cikis();throw new Error(j.hata);}
+  if(!j.ok)throw new Error(j.hata||'Hata');return j;
+}
+async function yukle(){
+  const j=await api('GET');kayitlar=j.kayitlar;durumlar=j.durumlar;
+  if($('#fDurum').options.length===1)durumlar.forEach(d=>$('#fDurum').add(new Option(d,d)));
+  ciz();
+}
+function suzulmus(){
+  const t=$('#fTur').value,d=$('#fDurum').value,a=$('#fAra').value.toLocaleLowerCase('tr');
+  return kayitlar.filter(k=>(!t||k.tur===t)&&(!d||k.durum===d)&&(!a||(k.no+' '+JSON.stringify(k.veriler)).toLocaleLowerCase('tr').includes(a)));
+}
+function ciz(){
+  const s=suzulmus();
+  const say=d=>kayitlar.filter(k=>k.durum===d).length;
+  $('#ozet').innerHTML=`<span>Toplam: <b>${kayitlar.length}</b></span><span>Bayilik: <b>${kayitlar.filter(k=>k.tur==='bayilik').length}</b></span><span>Kurumsal: <b>${kayitlar.filter(k=>k.tur==='kurumsal').length}</b></span><span>Yeni: <b>${say('Yeni')}</b></span>`;
+  $('#liste').innerHTML=s.map(k=>`<tr class="satir-k" data-id="${k.id}"><td>${esc(k.no)}</td><td>${tarih(k.tarih)}</td><td>${k.tur==='bayilik'?'Bayilik':'Kurumsal'}</td><td>${esc(k.veriler.firma_unvani||k.veriler.kurum_adi)}</td><td>${esc(k.veriler.yetkili_ad)}</td><td>${esc(k.veriler.il)}</td><td>${esc(k.veriler.telefon)}</td><td>${k.ileti_onay?'✔ '+esc(k.ileti_kanallar):'—'}</td><td><span class="rozet ${esc(k.durum)}">${esc(k.durum)}</span></td></tr>`).join('')||'<tr><td colspan="9" style="text-align:center;color:var(--gri);padding:30px">Kayıt yok</td></tr>';
+  document.querySelectorAll('.satir-k').forEach(r=>r.onclick=()=>detay(+r.dataset.id));
+}
+function detay(id){
+  const k=kayitlar.find(x=>x.id===id);if(!k)return;
+  const dl=Object.entries(k.veriler).map(([a,v])=>`<dt>${esc(ETIKET[a]||a)}</dt><dd>${esc(deger(v))}</dd>`).join('');
+  $('#detay').innerHTML=`<button class="btn gri" style="float:right" onclick="$('#detay').classList.remove('acik')">Kapat</button>
+    <h2>${esc(k.veriler.firma_unvani||k.veriler.kurum_adi)}</h2><small style="color:var(--gri)">${esc(k.no)} · ${tarih(k.tarih)} · ${k.tur==='bayilik'?'Bayilik':'Kurumsal'}</small>
+    <dl>${dl}<dt>Aydınlatma</dt><dd>Okundu (${esc(k.aydinlatma_surum)})</dd><dt>Ticari ileti</dt><dd>${k.ileti_onay?'Onay var: '+esc(k.ileti_kanallar)+' ('+esc(k.ileti_surum)+')':'Onay yok'}</dd><dt>IP / tarayıcı</dt><dd>${esc(k.ip)}<br><small>${esc(k.tarayici)}</small></dd></dl>
+    <div class="alan"><label>Durum</label><select id="dDurum">${durumlar.map(d=>`<option ${d===k.durum?'selected':''}>${d}</option>`).join('')}</select></div>
+    <div class="alan" style="margin-top:10px"><label>Notlar</label><textarea id="dNot" rows="4">${esc(k.notlar)}</textarea></div>
+    <div class="dugmeler"><button class="btn" style="background:var(--bordo);color:#fff" id="dKaydet">Kaydet</button>
+    ${k.ileti_onay?'<button class="btn gri" id="dRet">İleti onayını geri al</button>':''}
+    <button class="btn kirmizi" id="dSil">Kaydı sil</button></div>
+    <p style="font-size:.8rem;color:var(--gri);margin-top:12px">İleti onayı geri alındığında İYS'ye de 3 iş günü içinde ret bildirimi yapılmalıdır.</p>`;
+  $('#detay').classList.add('acik');
+  $('#dKaydet').onclick=async()=>{await api('POST',{islem:'guncelle',id,durum:$('#dDurum').value,notlar:$('#dNot').value});await yukle();detay(id);};
+  if($('#dRet'))$('#dRet').onclick=async()=>{if(confirm('Bu kişinin ticari ileti onayı geri alınsın mı?')){await api('POST',{islem:'ileti_ret',id});await yukle();detay(id);}};
+  $('#dSil').onclick=async()=>{if(confirm('Bu başvuru kalıcı olarak silinecek. Emin misiniz?')){await api('POST',{islem:'sil',id});$('#detay').classList.remove('acik');await yukle();}};
+}
+function csv(){
+  const s=suzulmus();const anahtar=[...new Set(s.flatMap(k=>Object.keys(k.veriler)))];
+  const bas=['No','Tarih','Tür','Durum',...anahtar.map(a=>ETIKET[a]||a),'İleti onayı','İleti kanalları','Notlar'];
+  const h=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const satirlar=s.map(k=>[k.no,tarih(k.tarih),k.tur,k.durum,...anahtar.map(a=>deger(k.veriler[a])),k.ileti_onay?'Evet':'Hayır',k.ileti_kanallar,k.notlar].map(h).join(';'));
+  const b=new Blob(['﻿'+[bas.map(h).join(';'),...satirlar].join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='reo-basvurular-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+}
+async function giris(){
+  sifre=$('#sifre').value||sifre;$('#girHata').textContent='';
+  try{await yukle();sessionStorage.setItem('ys',sifre);$('#giris').style.display='none';$('#panel').style.display='block';$('#cikis').style.display='';}
+  catch(e){$('#girHata').textContent=e.message;}
+}
+function cikis(){sessionStorage.removeItem('ys');sifre='';$('#panel').style.display='none';$('#giris').style.display='';$('#cikis').style.display='none';}
+$('#girBtn').onclick=giris;$('#sifre').onkeydown=e=>{if(e.key==='Enter')giris();};
+$('#cikis').onclick=cikis;$('#yenile').onclick=yukle;$('#csv').onclick=csv;
+['#fTur','#fDurum'].forEach(s=>$(s).onchange=ciz);$('#fAra').oninput=ciz;
+if(sifre)giris();
+</script>
+</body>
+</html>
