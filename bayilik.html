@@ -97,7 +97,7 @@
       </div>
       <div class="bal" aria-hidden="true"><label>Bu alanı boş bırakın <input name="web_adresi_2" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="tur" value="bayilik">
-      <input type="hidden" name="aydinlatma_surum" value="v1.0 – 16.12.2026">
+      <input type="hidden" name="aydinlatma_surum" value="v1.1 – 16.12.2026">
       <input type="hidden" name="ileti_surum" value="v1.0 – 16.12.2026">
       <div class="gonder"><button class="btn" type="submit">Başvuruyu Gönder</button><small style="color:var(--gri)"><span style="color:var(--bordo)">*</span> işaretli alanlar zorunludur.</small></div>
       <div class="durum" id="durum" role="status" aria-live="polite"></div>
@@ -184,7 +184,7 @@
     veri._sure=Math.round((Date.now()-t0)/1000);
     const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Gönderiliyor...';
     try{
-      const r=await fetch('/api/basvuru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(veri)});
+      const r=await fetch('https://api.reoyayinlari.com/api/basvuru',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(veri)});
       const j=await r.json().catch(()=>({}));
       if(r.ok&&j.ok){f.querySelectorAll('fieldset,.onay,.gonder').forEach(x=>x.style.display='none');
         d.className='durum ok';d.innerHTML='<b>Başvurunuz alındı.</b> Başvuru numaranız: <b>'+j.no+'</b><br>Ekibimiz en kısa sürede sizinle iletişime geçecektir.';
