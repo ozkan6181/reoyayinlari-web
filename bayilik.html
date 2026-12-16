@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bayilik Başvurusu | REO Yayınları</title>
-<meta name="description" content="REO Yayınları bayilik ve satış noktası başvuru formu. Kitabevi, kırtasiye ve dağıtımcılar için başvuru.">
+<title>Bayi (B2B) Başvurusu | REO Yayınları</title>
+<meta name="description" content="REO Yayınları bayi ve kurumsal müşteri (B2B) başvuru formu. Kitabevi, kırtasiye, dağıtımcı, kurs ve kurumlar için.">
 <meta name="robots" content="index,follow">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,8 +19,8 @@
     <button class="menu-ac" aria-label="Menü" onclick="document.querySelector('nav').classList.toggle('acik')">☰</button>
     <nav>
       <a href="index.html#yayinlar">Yayınlarımız</a>
-      <a href="bayilik.html">Bayilik</a>
-      <a href="kurumsal.html">Kurumsal</a>
+      <a href="bayilik.html">Bayi Başvurusu</a>
+      <a href="https://bayi.reoyayinlari.com">Bayi Girişi</a>
       <a href="index.html#iletisim">İletişim</a>
       <a class="btn" href="https://www.kitapsec.com/Yayinevleri/REO-Yayinlari/" target="_blank" rel="noopener">Sipariş Ver</a>
     </nav>
@@ -30,19 +30,22 @@
 <section class="sayfa-bas" style="padding-top:54px">
   <div class="kap">
     <div class="seri">REO Yayınları</div>
-    <h1>Bayilik Başvurusu</h1>
-    <p>Kitabevi, kırtasiye, dağıtımcı veya online satıcıysanız Tam İsabet Serisi'ni bölgenizde satmak için başvurun. Başvurunuz incelendikten sonra size bayi koşullarımızla dönüş yapacağız.</p>
+    <h1>Bayi (B2B) Başvurusu</h1>
+    <p>Kitabevi, kırtasiye, dağıtımcı, online satıcı, özel öğretim kursu veya kurum olarak REO Yayınları'ndan toptan alım yapmak için başvurun. Onaylanan bayilerimiz bayi portalından bayi fiyatlarıyla sipariş verir, kartla veya havaleyle öder, siparişini ve cari hesabını canlı takip eder.</p>
+    <p style="margin-top:14px"><a class="btn" style="background:var(--altin);color:var(--koyu)" href="https://bayi.reoyayinlari.com">Zaten bayimiz misiniz? Bayi Girişi →</a></p>
   </div>
 </section>
 <main class="icerik">
   <div class="kap iki-kolon">
     <div class="kart">
+      <div class="uyari"><b>Bilgilendirme:</b> MEB mevzuatı gereği okullarda öğrencilere yardımcı kaynak aldırılması ve okul içinde ticari tanıtım yapılması mümkün değildir; okullar adına öğrencilere yönelik toplu satış yapmıyoruz.</div>
       <form id="basvuruFormu" novalidate>
       <fieldset><legend><i>1</i>Firma bilgileri</legend>
         <div class="satir">
           <div class="alan genis"><label for="firma_unvani">Ticaret unvanı / işletme adı <span class="z">*</span></label><input id="firma_unvani" name="firma_unvani" type="text" required><small>Vergi levhasında yazdığı şekliyle</small><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="musteri_turu">Müşteri türü <span class="z">*</span></label><select id="musteri_turu" name="musteri_turu" required><option value="">Seçiniz</option><option>Kitabevi</option><option>Kırtasiye</option><option>Dağıtımcı / toptancı</option><option>Online mağaza / pazaryeri satıcısı</option><option>Özel öğretim kursu</option><option>Kurum / kütüphane</option><option>Diğer</option></select><span class="hata-msj">Bu alan zorunludur.</span></div>
           <div class="alan"><label for="isletme_turu">İşletme türü <span class="z">*</span></label><select id="isletme_turu" name="isletme_turu" required><option value="">Seçiniz</option><option>Şahıs işletmesi</option><option>Limited şirket</option><option>Anonim şirket</option><option>Kooperatif</option><option>Diğer</option></select><span class="hata-msj">Bu alan zorunludur.</span></div>
-          <div class="alan"><label for="faaliyet_yili">Faaliyet süresi <span class="z">*</span></label><select id="faaliyet_yili" name="faaliyet_yili" required><option value="">Seçiniz</option><option>1 yıldan az</option><option>1–3 yıl</option><option>3–10 yıl</option><option>10 yıldan fazla</option></select><span class="hata-msj">Bu alan zorunludur.</span></div>
+          <div class="alan"><label for="faaliyet_yili">Faaliyet süresi</label><select id="faaliyet_yili" name="faaliyet_yili"><option value="">Seçiniz</option><option>1 yıldan az</option><option>1–3 yıl</option><option>3–10 yıl</option><option>10 yıldan fazla</option></select><span class="hata-msj">Bu alan zorunludur.</span></div>
           <div class="alan"><label for="vergi_dairesi">Vergi dairesi <span class="z">*</span></label><input id="vergi_dairesi" name="vergi_dairesi" type="text" required><span class="hata-msj">Bu alan zorunludur.</span></div>
           <div class="alan"><label for="vergi_no">Vergi kimlik no <span class="z">*</span></label><input id="vergi_no" name="vergi_no" type="text" required inputmode="numeric" maxlength="11"><small>Şirketler 10 haneli VKN, şahıs işletmeleri 11 haneli no</small><span class="hata-msj">Geçerli bir vergi kimlik numarası girin.</span></div>
           <div class="alan"><label for="mersis_no">MERSİS no</label><input id="mersis_no" name="mersis_no" type="text" inputmode="numeric" maxlength="16"><small>Şirketler için</small><span class="hata-msj">Bu alan zorunludur.</span></div>
@@ -67,9 +70,6 @@
       </fieldset>
       <fieldset><legend><i>4</i>Satış bilgileri</legend>
         <div class="satir tek">
-          <div class="alan"><label>Satış kanalınız <span class="z">*</span></label>
-            <div data-en-az-bir><div class="secenekler"><label><input type="checkbox" name="satis_kanali" value="Kitabevi"> Kitabevi</label><label><input type="checkbox" name="satis_kanali" value="Kırtasiye"> Kırtasiye</label><label><input type="checkbox" name="satis_kanali" value="Dağıtımcı / toptancı"> Dağıtımcı / toptancı</label><label><input type="checkbox" name="satis_kanali" value="Online mağaza"> Online mağaza</label><label><input type="checkbox" name="satis_kanali" value="Pazaryeri (Trendyol, Hepsiburada vb.)"> Pazaryeri (Trendyol, Hepsiburada vb.)</label><label><input type="checkbox" name="satis_kanali" value="Diğer"> Diğer</label></div></div>
-            <span class="hata-msj grup-hata">En az bir seçim yapın.</span></div>
           <div class="alan"><label>İlgilendiğiniz kitaplar</label><div class="secenekler"><label><input type="checkbox" name="ilgi" value="5. Sınıf"> 5. Sınıf</label><label><input type="checkbox" name="ilgi" value="6. Sınıf"> 6. Sınıf</label><label><input type="checkbox" name="ilgi" value="7. Sınıf"> 7. Sınıf</label><label><input type="checkbox" name="ilgi" value="8. Sınıf"> 8. Sınıf</label><label><input type="checkbox" name="ilgi" value="Matematik"> Matematik</label><label><input type="checkbox" name="ilgi" value="Fen Bilimleri"> Fen Bilimleri</label></div></div>
         </div>
         <div class="satir" style="margin-top:14px">
@@ -97,7 +97,7 @@
       </div>
       <div class="bal" aria-hidden="true"><label>Bu alanı boş bırakın <input name="web_adresi_2" tabindex="-1" autocomplete="off"></label></div>
       <input type="hidden" name="tur" value="bayilik">
-      <input type="hidden" name="aydinlatma_surum" value="v1.1 – 16.12.2026">
+      <input type="hidden" name="aydinlatma_surum" value="v1.2 – 16.12.2026">
       <input type="hidden" name="ileti_surum" value="v1.0 – 16.12.2026">
       <div class="gonder"><button class="btn" type="submit">Başvuruyu Gönder</button><small style="color:var(--gri)"><span style="color:var(--bordo)">*</span> işaretli alanlar zorunludur.</small></div>
       <div class="durum" id="durum" role="status" aria-live="polite"></div>
@@ -105,7 +105,9 @@
     </div>
     <aside class="yan">
       <div class="kart"><h3>Başvuru süreci</h3>
-        <ul><li>Formu doldurun, başvuru numaranızı alın.</li><li>Başvurunuz 5 iş günü içinde değerlendirilir.</li><li>Uygun bulunursa bayi koşulları ve sözleşme size iletilir.</li><li>Vergi levhası gibi belgeler yalnızca sözleşme aşamasında istenir.</li></ul></div>
+        <ul><li>Formu doldurun, başvuru numaranızı alın.</li><li>Başvurunuz 5 iş günü içinde değerlendirilir.</li><li>Onaylanırsa bayi portalı giriş bilgileriniz e-postanıza gönderilir.</li><li>Vergi levhası gibi belgeler yalnızca sözleşme aşamasında istenir.</li></ul></div>
+      <div class="kart"><h3>Bayi portalında</h3>
+        <ul><li>Size özel bayi fiyatları</li><li>Kredi kartı, havale/EFT veya açık hesapla ödeme</li><li>Siparişini ve kargonu canlı takip</li><li>Cari hesap ekstresi</li></ul></div>
       <div class="kart"><h3>Neden REO?</h3>
         <ul><li>MEB ortak yazılı senaryolarına uygun içerik</li><li>Ücretsiz YouTube video çözümler</li><li>5–8. sınıf Matematik ve Fen Bilimleri</li></ul></div>
       <div class="kart"><h3>Verileriniz</h3><p style="font-size:.88rem;color:var(--gri)">Bilgileriniz yalnızca başvurunuzu değerlendirmek için kullanılır. Ayrıntılar: <a href="kvkk.html#bayilik">Aydınlatma Metni</a></p></div>
@@ -120,10 +122,10 @@
       <p style="margin-top:12px;max-width:380px">Ortaokul yazılıya hazırlık kitapları. Tam İsabet Serisi ile hedef 100 tam puan.</p>
     </div>
     <div>
-      <h4>Kurumsal</h4>
+      <h4>Bayiler</h4>
       <ul>
-        <li><a href="bayilik.html">Bayilik Başvurusu</a></li>
-        <li><a href="kurumsal.html">Kurumsal Talepler (B2B)</a></li>
+        <li><a href="bayilik.html">Bayi (B2B) Başvurusu</a></li>
+        <li><a href="https://bayi.reoyayinlari.com">Bayi Girişi</a></li>
         <li><a href="https://www.instagram.com/reoyayinlari/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@reoyayinlari" target="_blank" rel="noopener">YouTube</a></li>
       </ul>
     </div>
