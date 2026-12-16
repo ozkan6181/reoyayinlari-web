@@ -4,6 +4,3 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/yonetim/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-store
